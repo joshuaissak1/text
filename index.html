@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Open Messages</title>
+<title>Tarantino’s Auto Body</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#00453a;color:#fff;font:18px/1.5 -apple-system,system-ui,sans-serif;text-align:center}
 main{padding:24px;max-width:420px}
@@ -14,21 +14,20 @@ a[hidden]{display:none}
 </style>
 </head>
 <body>
-<main><h1 id="h">Opening Messages…</h1><p id="p"></p><a id="a" hidden>Open Messages</a></main>
+<main><h1 id="h">Tarantino’s Auto Body</h1><p id="p">Open this from a Tarantino’s link to text or call.</p><a id="a" hidden></a></main>
 <script>
 // The number and message sit after the # in the link, which browsers never send to the web host.
 {
-  const q = new URLSearchParams(location.hash.slice(1));
-  const to = (q.get('to') || '').replace(/[^\d+]/g, ''), body = q.get('body') || '';
-  if (/^\+?\d{10,15}$/.test(to)) {
-    const ios = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
-    const url = 'sms:' + to + (ios ? '&body=' : '?body=') + encodeURIComponent(body);
+  const q = new URLSearchParams(location.hash.slice(1)), num = k => (q.get(k) || '').replace(/[^\d+]/g, ''), ok = n => /^\+?\d{10,15}$/.test(n);
+  const to = num('to'), call = num('call');
+  const ios = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+  const url = ok(to) ? 'sms:' + to + (ios ? '&body=' : '?body=') + encodeURIComponent(q.get('body') || '') : ok(call) ? 'tel:' + call : '';
+  if (url) {
     const a = document.getElementById('a'); a.href = url; a.hidden = false;
+    a.textContent = ok(to) ? 'Open Messages' : 'Call the shop';
+    document.getElementById('h').textContent = ok(to) ? 'Opening Messages…' : 'Calling…';
     document.getElementById('p').textContent = 'If it doesn’t open by itself, tap the button.';
     location.href = url;
-  } else {
-    document.getElementById('h').textContent = 'Tarantino’s Auto Body';
-    document.getElementById('p').textContent = 'Open this from the Shop Manager to text a customer.';
   }
 }
 </script>
